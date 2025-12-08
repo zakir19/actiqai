@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import type { SearchParams } from "nuqs";
+import { Metadata } from "next";
 
 import { getQueryClient, trpc } from "@/trpc/server";
 import { auth } from "@/lib/auth";
@@ -15,6 +16,11 @@ import {
     MeetingsViewLoading,
 } from "@/modules/meetings/ui/views/meetings-view";
 import { loadSearchParams } from "@/modules/meetings/params";
+
+export const metadata: Metadata = {
+    title: "My Meetings",
+    description: "Access and manage your recorded meetings and AI summaries.",
+};
 
 interface Props {
     searchParams: Promise<SearchParams>;

@@ -7,12 +7,18 @@ import { getQueryClient, trpc } from "@/trpc/server";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { AgentsListHeader } from "../../../modules/agents/ui/components/agents-list-header";
+import { AgentsListHeader } from "@/modules/agents/ui/components/agents-list-header";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SearchParams } from "nuqs";
 import { loadSearchParams } from "@/modules/agents/params";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "AI Agents",
+    description: "Configure and manage your AI meeting agents.",
+};
 
 interface Props {
     searchParams: Promise<SearchParams>;
